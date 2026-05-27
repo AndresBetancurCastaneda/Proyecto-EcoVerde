@@ -1,0 +1,31 @@
+services:
+
+  web:
+
+    build: .
+
+    container_name: ecoverde-web
+
+    ports:
+      - "8080:80"
+
+    volumes:
+      - ecoverde-datos:/usr/share/nginx/html
+
+    networks:
+      - ecoverde-network
+
+  respaldo:
+
+    image: nginx:latest
+
+    container_name: servicio-respaldo
+
+    networks:
+      - ecoverde-network
+
+volumes:
+  ecoverde-datos:
+
+networks:
+  ecoverde-network:
